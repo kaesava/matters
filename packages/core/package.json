@@ -1,0 +1,19 @@
+{
+  "name": "@matters/core",
+  "version": "0.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@trpc/server": "^10.45.2",
+    "@matters/config": "workspace:*",
+    "@matters/db": "workspace:*",
+    "@matters/types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  }
+}
