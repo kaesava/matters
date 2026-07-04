@@ -1,0 +1,16 @@
+{
+  "name": "@matters/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "i18next": "^23.11.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  }
+}
