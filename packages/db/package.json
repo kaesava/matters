@@ -8,15 +8,16 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "drizzle-kit": "drizzle-kit"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^0.9.4",
-    "drizzle-orm": "^0.32.0",
+    "@neondatabase/serverless": "^1.1.0",
+    "drizzle-orm": "^0.45.2",
     "@matters/config": "workspace:*"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.23.0",
-    "typescript": "^5.5.3"
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.9.3"
   }
 }

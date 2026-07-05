@@ -4,5 +4,108 @@
     "error": "An error occurred",
     "save": "Save",
     "cancel": "Cancel"
+  },
+  "server": {
+    "configError": "Server configuration error",
+    "clerk": {
+      "missingWebhookSecret": "CLERK_WEBHOOK_SECRET is not configured",
+      "missingSvixHeaders": "Missing Svix headers",
+      "invalidSignature": "Invalid signature",
+      "invalidSignatureLog": "❌ Invalid Clerk webhook signature. Check CLERK_WEBHOOK_SECRET.",
+      "verifiedAndDispatched": "✅ Successfully verified and dispatched {type} to Inngest",
+      "missingPrimaryEmail": "Missing primary email for user {id}"
+    },
+    "stripe": {
+      "missingSignature": "Missing Stripe signature",
+      "invalidSignature": "Invalid Stripe signature",
+      "verifiedAndDispatched": "✅ Successfully verified and dispatched Stripe event {type} to Inngest"
+    }
+  },
+  "tenantGate": {
+    "loading": "Loading...",
+    "checkingWorkspace": "Checking workspace membership...",
+    "provisioningTitle": "Setting Up Workspace",
+    "provisioningBody": "Creating isolated data structures. This takes a few seconds...",
+    "errorTitle": "Workspace Error",
+    "noWorkspaceTitle": "No Active Workspace",
+    "noWorkspaceBody": "You are not a member of any workspace yet, or your workspace does not support mobile access. Please set up your organization on our web portal first.",
+    "selectWorkspaceTitle": "Select Workspace",
+    "selectWorkspaceQuestion": "Please choose an organization workspace to proceed:",
+    "role": "Role: {role}",
+    "signOut": "Sign Out",
+    "retry": "Retry",
+    "provisioningTimeoutTitle": "Provisioning Timeout",
+    "provisioningTimeoutBody": "The backend was slow to initialize. Please check Inngest logs or click retry."
+  },
+  "landing": {
+    "goDashboard": "Go to Dashboard",
+    "signIn": "Sign In",
+    "signUp": "Create Organization",
+    "heroBadge": "Introducing Matters Portal",
+    "heroTitle": "Seamless client relationship management.",
+    "heroSubtitle": "Bring teams, projects, and conversations together in one unified client portal environment.",
+    "ctaPrimary": "Start a Free Workspace",
+    "ctaSecondary": "Sign In to Account",
+    "feature1Title": "Tenant Isolation",
+    "feature1Desc": "Strict multi-tenant security barriers ensuring absolute privacy.",
+    "feature2Title": "Unified API",
+    "feature2Desc": "End-to-end type safety between database schema, fastify routes, and UI clients.",
+    "feature3Title": "Modern Performance",
+    "feature3Desc": "Next-generation build pipelines powered by Turbopack and Vitest test suites.",
+    "copyright": "© 2026 Matters. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "onboarding": {
+    "welcome": "Welcome to Matters!",
+    "description": "To get started, please register your organization below. Creating an organization will designate you as the Owner with database authorization."
+  },
+  "dashboard": {
+    "welcome": "Dashboard Overview",
+    "hello": "Hello, {name}!",
+    "subtitle": "Welcome to {orgName} workspace dashboard.",
+    "tenantInfo": "Tenant Info",
+    "orgId": "Clerk Org ID",
+    "dbTenantId": "Database Tenant ID",
+    "tenantName": "Organization Name",
+    "permissions": "Role & Security",
+    "securityNote": "Your current role provides administrative access to read, update, and manage this tenant's workspace.",
+    "roleAdmin": "Workspace Owner / Admin"
+  },
+  "mobile": {
+    "app": {
+      "configErrorTitle": "Configuration Error",
+      "configErrorSubtitle": "Missing Clerk Publishable Key in the mobile environment variables.",
+      "title": "Matters Mobile",
+      "welcome": "Welcome back, {name}",
+      "activeTenant": "Active Workspace",
+      "orgId": "Clerk Organization ID",
+      "dbId": "Database Tenant ID",
+      "signOut": "Log Out"
+    },
+    "signIn": {
+      "title": "Sign In",
+      "subtitle": "Welcome back to Matters Portal",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "enter your email",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Sign In with Email",
+      "or": "or continue with",
+      "google": "Sign In with Google",
+      "apple": "Sign In with Apple",
+      "validationEmailRequired": "Email is required",
+      "validationEmailInvalid": "Please enter a valid email",
+      "validationPasswordRequired": "Password is required",
+      "validationPasswordMinLength": "Password must be at least 8 characters"
+    },
+    "debug": {
+      "missingExternalRedirect": "Missing external redirect URL from auth session",
+      "unknownError": "An unknown error occurred",
+      "clerkSignInNotReady": "Clerk sign in controller is not loaded yet",
+      "oauthRedirect": "[OAuth] Redirecting to callback endpoint",
+      "attemptGoogle": "Starting Google OAuth login flow",
+      "attemptApple": "Starting Apple OAuth login flow"
+    }
   }
 }

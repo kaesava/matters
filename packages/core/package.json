@@ -8,12 +8,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@trpc/server": "^10.45.2",
+    "@trpc/server": "^11.18.0",
+    "drizzle-orm": "^0.45.2",
+    "svix": "^1.94.0",
     "@matters/config": "workspace:*",
     "@matters/db": "workspace:*",
     "@matters/types": "workspace:*"
   },
   "devDependencies": {
-    "typescript": "^5.5.3"
+    "typescript": "^5.3.3"
   }
 }

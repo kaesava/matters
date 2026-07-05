@@ -10,15 +10,23 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "fastify": "^4.27.0",
-    "fastify-raw-body": "^3.2.0",
-    "@trpc/server": "^10.45.2",
+    "fastify": "^5.0.0",
+    "fastify-raw-body": "^5.0.0",
+    "@clerk/fastify": "^3.1.16",
+    "@fastify/cors": "^10.0.0",
+    "@trpc/server": "^11.18.0",
+    "inngest": "^3.54.2",
+    "svix": "^1.94.0",
+    "stripe": "^15.9.0",
+    "drizzle-orm": "^0.45.2",
+    "zod": "^3.23.8",
     "@matters/core": "workspace:*",
     "@matters/config": "workspace:*",
-    "@matters/db": "workspace:*"
+    "@matters/db": "workspace:*",
+    "@matters/i18n": "workspace:*"
   },
   "devDependencies": {
-    "typescript": "^5.5.3",
-    "tsx": "^4.16.2"
+    "typescript": "^5.3.3",
+    "tsx": "^4.22.4"
   }
 }

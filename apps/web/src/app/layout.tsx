@@ -1,26 +1,35 @@
-'use client';
-
+import React from 'react';
+import { ClerkProvider } from '@clerk/nextjs';
+import { TRPCProvider } from '../trpc/Provider';
 import './globals.css';
-import { t } from '@matters/i18n';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const metadata = {
+  title: 'Matters',
+  description: 'Multi-tenant client management portal',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-background text-text font-sans antialiased">
-        <header className="p-4 bg-primary text-white">
-          <div className="container mx-auto">
-            <h1 className="text-xl font-bold">Matters</h1>
-          </div>
-        </header>
-        <main className="container mx-auto p-4">{children}</main>
-        <footer className="p-4 text-center text-sm text-gray-500">
-          {t('common.loading').replace('Loading...', '© Matters')}
-        </footer>
-      </body>
-    </html>
+    <ClerkProvider
+      appearance={{
+        variables: {
+          colorPrimary: '#4F46E5', // Indigo-600
+          colorBackground: '#FFFFFF',
+          colorDanger: '#ef4444',
+          borderRadius: '8px',
+        },
+        elements: {
+          cardBox: 'border border-slate-200 rounded-lg shadow-sm',
+          formButtonPrimary:
+            'hover:opacity-90 transition-opacity font-semibold rounded-lg bg-indigo-600 text-white border border-transparent shadow-sm',
+        },
+      }}
+    >
+      <html lang="en">
+        <body className="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen">
+          <TRPCProvider>{children}</TRPCProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

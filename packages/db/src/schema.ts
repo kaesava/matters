@@ -14,6 +14,7 @@ const baseColumns = {
 export const tenants = pgTable('tenants', {
   ...baseColumns,
   name: text('name').notNull(),
+  clerkOrgId: text('clerk_org_id').unique(),
 });
 
 export const applications = pgTable('applications', {
