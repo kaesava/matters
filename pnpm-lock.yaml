@@ -223,6 +223,9 @@ importers:
       autoprefixer:
         specifier: 10.4.19
         version: 10.4.19(postcss@8.5.16)
+      dotenv:
+        specifier: ^16.4.5
+        version: 16.6.1
       lucide-react:
         specifier: ^0.436.0
         version: 0.436.0(react@19.2.7)
