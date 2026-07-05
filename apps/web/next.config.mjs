@@ -19,6 +19,7 @@ const nextConfig = {
     '@matters/types',
     '@matters/ui',
     '@matters/design-tokens',
+    '@matters/cap-clients',
   ],
   webpack: (config) => {
     config.resolve.alias = {

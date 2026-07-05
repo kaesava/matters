@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { TenantGate } from '../../components/TenantGate';
 import { trpc } from '../../trpc/client';
 import { t } from '@matters/i18n';
@@ -17,10 +18,24 @@ function DashboardContent() {
       {/* Header */}
       <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-6">
             <span className="font-bold text-xl tracking-tight text-slate-900 uppercase">
               Matters Dashboard
             </span>
+            <nav className="hidden md:flex items-center gap-4">
+              <Link
+                href="/dashboard"
+                className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                Home
+              </Link>
+              <Link
+                href="/dashboard/clients"
+                className="text-sm font-medium text-slate-600 hover:text-slate-900"
+              >
+                Clients
+              </Link>
+            </nav>
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium text-slate-600 hidden sm:inline">

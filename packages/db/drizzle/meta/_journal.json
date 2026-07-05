@@ -8,6 +8,13 @@
       "when": 1783211696205,
       "tag": "0000_hesitant_madrox",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1783248256579,
+      "tag": "0001_stiff_obadiah_stane",
+      "breakpoints": true
     }
   ]
 }

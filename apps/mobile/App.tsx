@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
 import {
@@ -13,10 +13,11 @@ import { TRPCProvider } from './src/trpc/Provider';
 import { tokenCache } from './src/utils/tokenCache';
 import { SignInScreen } from './src/screens/SignInScreen';
 import { TenantGate } from './src/components/TenantGate';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { trpc } from './src/trpc/client';
 import { tokens } from '@matters/ui';
 import { t } from '@matters/i18n';
+import { ClientsServiceProvider, ClientListMobile } from '@matters/cap-clients/mobile';
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY as string;
 
@@ -54,6 +55,21 @@ function AuthenticatedApp(): React.JSX.Element {
   const { user } = useUser();
   const { organization } = useOrganization();
   const { data: tenantProfile, isLoading } = trpc.getTenantProfile.useQuery(undefined);
+  const insets = useSafeAreaInsets();
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'clients'>('dashboard');
+
+  const clientsService = {
+    useListQuery: () => {
+      const q = trpc.clients.listClients.useQuery(undefined);
+      return {
+        data: q.data,
+        isLoading: q.isLoading || q.isFetching,
+        refetch: () => {
+          q.refetch();
+        },
+      };
+    },
+  };
 
   if (isLoading) {
     return (
@@ -64,33 +80,120 @@ function AuthenticatedApp(): React.JSX.Element {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>{t('mobile.app.title')}</Text>
-      <Text style={styles.subtitle}>
-        {t('mobile.app.welcome', { name: user?.firstName || '' })}
-      </Text>
+    <View style={[styles.mainScreen, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <View style={styles.contentArea}>
+        {activeTab === 'dashboard' ? (
+          <View style={styles.dashboardContainer}>
+            <Text style={styles.title}>{t('mobile.app.title')}</Text>
+            <Text style={styles.subtitle}>
+              {t('mobile.app.welcome', { name: user?.firstName || '' })}
+            </Text>
 
-      {/* Tenant Card */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>{t('mobile.app.activeTenant')}</Text>
+            {/* Tenant Card */}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>{t('mobile.app.activeTenant')}</Text>
 
-        <Text style={styles.label}>{t('mobile.app.orgId')}</Text>
-        <Text style={styles.value}>
-          {organization?.name} ({organization?.id})
-        </Text>
+              <Text style={styles.label}>{t('mobile.app.orgId')}</Text>
+              <Text style={styles.value}>
+                {organization?.name} ({organization?.id})
+              </Text>
 
-        <Text style={styles.label}>{t('mobile.app.dbId')}</Text>
-        <Text style={styles.value}>{tenantProfile?.id}</Text>
+              <Text style={styles.label}>{t('mobile.app.dbId')}</Text>
+              <Text style={styles.value}>{tenantProfile?.id}</Text>
+            </View>
+
+            <TouchableOpacity onPress={() => signOut()} style={styles.signOutButton}>
+              <Text style={styles.signOutText}>{t('mobile.app.signOut')}</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <ClientsServiceProvider service={clientsService}>
+            <View style={styles.clientsHeader}>
+              <Text style={styles.clientsTitle}>
+                {t('clients.title').replace('clients.title', 'Clients')}
+              </Text>
+            </View>
+            <ClientListMobile />
+          </ClientsServiceProvider>
+        )}
       </View>
 
-      <TouchableOpacity onPress={() => signOut()} style={styles.signOutButton}>
-        <Text style={styles.signOutText}>{t('mobile.app.signOut')}</Text>
-      </TouchableOpacity>
+      {/* Tab bar */}
+      <View style={styles.tabBar}>
+        <TouchableOpacity
+          onPress={() => setActiveTab('dashboard')}
+          style={[styles.tabButton, activeTab === 'dashboard' && styles.tabButtonActive]}
+        >
+          <Text
+            style={[styles.tabButtonText, activeTab === 'dashboard' && styles.tabButtonTextActive]}
+          >
+            Home
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => setActiveTab('clients')}
+          style={[styles.tabButton, activeTab === 'clients' && styles.tabButtonActive]}
+        >
+          <Text
+            style={[styles.tabButtonText, activeTab === 'clients' && styles.tabButtonTextActive]}
+          >
+            Clients
+          </Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  mainScreen: {
+    flex: 1,
+    backgroundColor: tokens.colors.background,
+  },
+  contentArea: {
+    flex: 1,
+  },
+  dashboardContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: tokens.spacing.large,
+  },
+  clientsHeader: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 8,
+  },
+  clientsTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: tokens.colors.text,
+  },
+  tabBar: {
+    height: 60,
+    borderTopWidth: 1,
+    borderColor: '#e2e8f0',
+    backgroundColor: '#ffffff',
+    flexDirection: 'row',
+  },
+  tabButton: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  tabButtonActive: {
+    borderTopWidth: 2,
+    borderTopColor: tokens.colors.primary,
+  },
+  tabButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#64748b',
+  },
+  tabButtonTextActive: {
+    color: tokens.colors.primary,
+    fontWeight: '600',
+  },
   container: {
     flex: 1,
     backgroundColor: tokens.colors.background,

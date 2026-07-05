@@ -107,5 +107,15 @@
       "attemptGoogle": "Starting Google OAuth login flow",
       "attemptApple": "Starting Apple OAuth login flow"
     }
+  },
+  "clients": {
+    "title": "Clients",
+    "subtitle": "Manage and view all your business clients.",
+    "noClients": "No clients found",
+    "emptyStateMessage": "Get started by creating your first client in the system.",
+    "colName": "Name",
+    "colCreated": "Date Created",
+    "refresh": "Refresh",
+    "created": "Created"
   }
 }

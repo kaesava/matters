@@ -51,3 +51,11 @@ export const auditEvents = pgTable('audit_events', {
   actorId: text('actor_id').notNull(),
   metadata: text('metadata'),
 });
+
+export const clients = pgTable('clients', {
+  ...baseColumns,
+  tenantId: uuid('tenant_id')
+    .references(() => tenants.id)
+    .notNull(),
+  name: text('name').notNull(),
+});

@@ -23,7 +23,8 @@
     "@matters/core": "workspace:*",
     "@matters/config": "workspace:*",
     "@matters/db": "workspace:*",
-    "@matters/i18n": "workspace:*"
+    "@matters/i18n": "workspace:*",
+    "@matters/cap-clients": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.3.3",

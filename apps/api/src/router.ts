@@ -2,8 +2,10 @@ import { router, publicProcedure, protectedProcedure, tenantProcedure } from '@m
 import { tenants, tenantMemberships, users } from '@matters/db';
 import { eq } from 'drizzle-orm';
 import { TRPCError } from '@trpc/server';
+import { clientsRouter } from '@matters/cap-clients';
 
 export const appRouter = router({
+  clients: clientsRouter,
   health: publicProcedure.query(() => {
     return { status: 'ok', timestamp: new Date() };
   }),

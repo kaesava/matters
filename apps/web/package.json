@@ -16,6 +16,7 @@
     "@matters/i18n": "workspace:*",
     "@matters/types": "workspace:*",
     "@matters/ui": "workspace:*",
+    "@matters/cap-clients": "workspace:*",
     "@tanstack/react-query": "^5.101.0",
     "@trpc/client": "^11.18.0",
     "@trpc/next": "^11.18.0",

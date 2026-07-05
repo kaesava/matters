@@ -1,0 +1,42 @@
+{
+  "name": "@matters/cap-clients",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./index.ts"
+    },
+    "./web": {
+      "types": "./src/web/index.tsx",
+      "default": "./src/web/index.tsx"
+    },
+    "./mobile": {
+      "types": "./src/mobile/index.tsx",
+      "default": "./src/mobile/index.tsx"
+    }
+  },
+  "dependencies": {
+    "@matters/core": "workspace:*",
+    "@matters/db": "workspace:*",
+    "@matters/design-tokens": "workspace:*",
+    "@matters/i18n": "workspace:*",
+    "@matters/types": "workspace:*",
+    "@matters/ui": "workspace:*",
+    "@trpc/server": "^11.18.0",
+    "drizzle-orm": "^0.45.2",
+    "lucide-react": "^0.436.0",
+    "react": "^19.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@matters/config": "workspace:*",
+    "@types/react": "^19.1.17",
+    "react-native": "0.81.5",
+    "typescript": "^5.3.3"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}
